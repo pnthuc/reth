@@ -35,7 +35,7 @@ The methods are grouped into namespaces, which are listed below:
 
 Note that some APIs are sensitive, since they can be used to configure your node (`admin`, `miner`), access accounts stored on the node (`eth`), or perform testing operations (`testing`).
 
-Generally, it is advisable to not expose any JSONRPC namespace publicly, unless you know what you are doing.
+Generally, it is advisable to not expose any JSON-RPC namespace publicly, unless you know what you are doing.
 
 ## Transports
 
@@ -152,3 +152,15 @@ cast rpc admin_nodeInfo
 cast rpc debug_traceTransaction
 cast rpc trace_replayBlockTransactions
 ```
+
+### Verifying an RPC endpoint
+
+You can verify that an HTTP JSON-RPC endpoint is reachable and serving the expected network by querying `eth_chainId`:
+
+```bash
+curl -X POST -H "Content-Type: application/json" \
+  --data '{"jsonrpc":"2.0","method":"eth_chainId","params":[],"id":1}' \
+  http://127.0.0.1:8545
+```
+
+For Ethereum Mainnet, the endpoint returns `"result":"0x1"`. If you are comparing managed or public Ethereum JSON-RPC endpoints instead of running a local node, you can review candidate providers in the [Chain.Love Ethereum API directory](https://eth.chain.love/toolbox/apis) and verify supported namespaces, archive access, and rate limits in each provider's documentation.
